@@ -1,0 +1,23 @@
+# Local-only project guidance (not pushed)
+CLAUDE.md
+CLAUDE.local.md
+SPEC.md
+.claude/
+
+# Secrets
+.env
+.env.*
+!*.env.example
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+cdk.out/
+coverage/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

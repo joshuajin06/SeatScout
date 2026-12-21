@@ -1,0 +1,21 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write   # OIDC to AWS, no long-lived keys
+  contents: read
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: npx -w infra cdk deploy "SeatScout-dev-*" --require-approval never
