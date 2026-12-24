@@ -4,7 +4,7 @@ import { DataStack } from "../lib/data-stack.js";
 const app = new App();
 const env = {
   account: process.env.CDK_DEFAULT_ACCOUNT,
-  region: process.env.CDK_DEFAULT_REGION ?? "us-west-2",
+  region: process.env.CDK_DEFAULT_REGION ?? "us-east-2",
 };
 
 for (const stage of ["dev", "prod"] as const) {
